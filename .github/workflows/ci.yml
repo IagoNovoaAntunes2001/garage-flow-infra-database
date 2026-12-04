@@ -1,0 +1,29 @@
+name: Build and validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.5
+          terraform_wrapper: false
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive -diff
+      - name: Initialize without backend or cloud credentials
+        run: terraform init -input=false -backend=false -no-color
+      - name: Validate Terraform configuration
+        run: terraform validate -no-color
+      - name: Produce local non-destructive skeleton plan
+        run: terraform plan -input=false -no-color -refresh=false -lock=false
