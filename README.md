@@ -15,6 +15,10 @@ Branches: `develop` = homologação, `main` = produção.
 - `docs/state-inventory.md` — inventário documental dos endereços planejados;
 - `.github/workflows/` — validação CI e política GitFlow.
 
+## Tags e ambientes
+
+Convenção aprovada: `project=garage-flow`, `env=homologacao|producao|shared`, `owner=garage-flow-team`, `cost-center=fiap-soat` e `service` conforme o repositório. Detalhes centrais em `garage-flow:docs/architecture/phase-3-tagging.md`.
+
 ## Validação local
 
 ```sh
