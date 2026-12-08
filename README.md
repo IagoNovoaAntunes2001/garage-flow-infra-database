@@ -64,3 +64,16 @@ com o CA bundle do RDS. Nenhum `terraform destroy` esta autorizado.
 Procedimento de bootstrap/restore: `docs/database-bootstrap.md`.
 
 Contratos entre repositórios: `garage-flow:docs/architecture/phase-3-repo-contracts.md`.
+
+## Visao geral e entrega
+
+Arquitetura: uma instancia RDS PostgreSQL 16 privada, TLS obrigatorio, senha mestre gerenciada, Single-AZ `db.t4g.micro`,
+compartilhada por homologacao e producao com bancos logicos, roles e secrets separados por ambiente.
+
+- Dependencias: consome VPC, subnets e SG dos nodes de `garage-flow-infra-kubernetes`; exporta endpoint e secrets para a
+  aplicacao e para `garage-flow-auth-lambda`.
+- Backup/restore: ver `docs/database-bootstrap.md`; o teste de restore ainda esta pendente (T049).
+- Pipeline: `.github/workflows/cd.yml` (plan em PR, apply em `develop`, producao manual aprovada, GitHub OIDC), desligado ate
+  `AWS_CICD_ENABLED=true`. `scripts/check_plan.py` bloqueia destroy/replace. Ver `garage-flow/docs/operations/cicd.md`.
+- Guardrails: `prevent_destroy`, `deletion_protection`, criptografia, sem acesso publico, segredos fora do state.
+- Custo: RDS e armazenamento sao recorrentes; revisar com `garage-flow/docs/operations/phase-3-temporary-demo-plan.md`.
