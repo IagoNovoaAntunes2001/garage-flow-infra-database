@@ -98,3 +98,7 @@ flowchart LR
 ```
 
 **Modelo e APIs:** [diagrama ER e modelo relacional](https://github.com/IagoNovoaAntunes2001/garage-flow/tree/main/docs/database) · [Swagger/Postman da aplicação](https://github.com/IagoNovoaAntunes2001/garage-flow/blob/main/docs/api/README.md).
+
+### Deploys ativos (2026-12-09)
+
+- RDS `garage-flow-shared-postgres` (PostgreSQL 16, privado, `us-east-2`) com os bancos lógicos `garageflow_homologacao` e `garageflow_producao`.
