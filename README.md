@@ -77,3 +77,24 @@ compartilhada por homologacao e producao com bancos logicos, roles e secrets sep
   `AWS_CICD_ENABLED=true`. `scripts/check_plan.py` bloqueia destroy/replace. Ver `garage-flow/docs/operations/cicd.md`.
 - Guardrails: `prevent_destroy`, `deletion_protection`, criptografia, sem acesso publico, segredos fora do state.
 - Custo: RDS e armazenamento sao recorrentes; revisar com `garage-flow/docs/operations/phase-3-temporary-demo-plan.md`.
+
+## Guia da fase 3 (entrega)
+
+**Propósito:** Terraform do banco gerenciado (RDS PostgreSQL 16 privado, TLS, backup, secrets e guard anti-destroy).
+
+**Tecnologias:** Terraform, AWS RDS, Secrets Manager, GitHub Actions (OIDC), `scripts/check_plan.py` (bloqueia delete/replace).
+
+**Execução e deploy:** PR executa fmt/validate/plan com role somente leitura; push em `develop` executa plan, `check_plan` e apply em homologação; produção é `workflow_dispatch` com aprovação. Procedimentos: `docs/database-bootstrap.md` e `docs/backup-restore.md` (restore ensaiado). **Dockerfile:** não se aplica.
+
+**Diagrama deste repositório:**
+
+```mermaid
+flowchart LR
+  EKS[Nodes EKS] -->|5432 TLS| SG[Security Group do banco]
+  SG --> RDS[(RDS PostgreSQL 16 privado)]
+  RDS --> BK[Backup automático / snapshots]
+  SM[Secrets Manager] -.credenciais por ambiente.-> EKS
+  ER[Modelo ER] -.docs.-> RDS
+```
+
+**Modelo e APIs:** [diagrama ER e modelo relacional](https://github.com/IagoNovoaAntunes2001/garage-flow/tree/main/docs/database) · [Swagger/Postman da aplicação](https://github.com/IagoNovoaAntunes2001/garage-flow/blob/main/docs/api/README.md).
