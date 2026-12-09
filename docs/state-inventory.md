@@ -32,3 +32,7 @@
 - Nenhum apply está autorizado por este documento.
 - Antes do primeiro apply, confirmar backend, projeto/região/plano/spend limit, estimativa de custo e janela de operação.
 - `enable_database=false` por padrao; `env=shared` identifica um unico RDS fisico. Roles SQL e dados de homologação foram criados em bootstrap aprovado fora do state; produção lógica existe apenas como banco/estrutura inicial, sem workload deployado.
+
+## Validação do CD de homologação — 2026-12-08
+
+Apply automático ligado (`AWS_CICD_APPLY_ENABLED`). Merge desta nota em `develop` aciona `apply-homologacao`; resultado esperado: re-plan sem mudanças.
