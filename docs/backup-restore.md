@@ -34,3 +34,13 @@ apenas porque o ambiente é temporário e não guarda dados reais.
 
 - Ensaio real do restore em instância temporária descartável (custo de poucas horas de `db.t4g.micro`) com o snapshot, e
   o resultado registrado aqui. Sem ele, T049 permanece parcial.
+
+## Ensaio real de restore — 2026-12-08
+
+Executado na conta do projeto (`us-east-2`), sem tocar na instância `garage-flow-shared-postgres`:
+
+1. `create-db-snapshot` manual da instância compartilhada: disponível em ~4,5 min.
+2. `restore-db-instance-from-db-snapshot` para `garage-flow-restore-rehearsal` (`db.t4g.micro`, Single-AZ, mesmo subnet group e security group do banco, `--no-publicly-accessible`): disponível em ~7 min, PostgreSQL 16.16, não público.
+3. Instância temporária removida (`--skip-final-snapshot`) e snapshot manual excluído; apenas `garage-flow-shared-postgres` permaneceu.
+
+Limites do ensaio: o banco é privado, então a integridade lógica dos dados (tabelas e contagens) não foi consultada a partir da estação local; o ensaio comprova snapshot, restore e disponibilidade do motor. Custo: cerca de 15 minutos de `db.t4g.micro` mais armazenamento de snapshot por minutos, desprezível. Retenção automática atual: 1 dia (limite da conta gratuita), portanto o ponto de restauração realista é o snapshot manual/final.
